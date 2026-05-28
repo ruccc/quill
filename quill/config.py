@@ -1,5 +1,5 @@
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
@@ -24,8 +24,11 @@ def load_config(notes_dir: Optional[Path] = None) -> Config:
     notes_dir = notes_dir.expanduser().resolve()
     config_path = get_config_path(notes_dir)
     if config_path.exists():
-        with open(config_path, "rb") as f:
-            data = tomllib.load(f)
+        try:
+            with open(config_path, "rb") as f:
+                data = tomllib.load(f)
+        except tomllib.TOMLDecodeError:
+            return Config(notes_dir=notes_dir)
         return Config(
             notes_dir=Path(data.get("notes_dir", str(notes_dir))).expanduser().resolve(),
             editor=data.get("editor", ""),
@@ -40,5 +43,6 @@ def init_config(notes_dir: Path) -> Path:
     config_dir.mkdir(parents=True, exist_ok=True)
     config_path = get_config_path(notes_dir)
     if not config_path.exists():
-        config_path.write_text(f'notes_dir = "{notes_dir.as_posix()}"\n')
+        path_str = str(notes_dir.as_posix()).replace("\\", "\\\\").replace("\"", "\\\"")
+        config_path.write_text(f'notes_dir = "{path_str}"\n')
     return config_path
