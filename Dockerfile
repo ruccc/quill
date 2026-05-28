@@ -9,3 +9,4 @@ RUN pip install --no-cache-dir -e .
 
 ENTRYPOINT ["quill"]
 CMD ["--help"]
+
