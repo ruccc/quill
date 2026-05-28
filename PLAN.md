@@ -1,6 +1,6 @@
 # quill Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build a terminal-based CLI Markdown note-taking tool called `quill`.
 
@@ -43,7 +43,7 @@ README.md
 - Create: `quill/__main__.py`
 - Test: `tests/__init__.py`
 
-- [ ] **Step 1: Write failing import test**
+- [x] **Step 1: Write failing import test**
 
 Create `tests/__init__.py` (empty) and `tests/conftest.py`:
 
@@ -64,12 +64,12 @@ def tmp_notes_dir():
         yield Path(d)
 ```
 
-- [ ] **Step 2: Verify test infra works**
+- [x] **Step 2: Verify test infra works**
 
 Run: `python -m pytest tests/ --help`
 Expected: pytest help output (no errors)
 
-- [ ] **Step 3: Create project files**
+- [x] **Step 3: Create project files**
 
 ```python
 # quill/__init__.py
@@ -84,7 +84,7 @@ if __name__ == "__main__":
     cli()
 ```
 
-- [ ] **Step 4: Create pyproject.toml**
+- [x] **Step 4: Create pyproject.toml**
 
 ```toml
 [build-system]
@@ -120,16 +120,18 @@ python_version = "3.11"
 ignore_missing_imports = true
 ```
 
-- [ ] **Step 5: Verify import works**
+- [x] **Step 5: Verify import works**
 
 Run: `python -c "from quill import __version__; print(__version__)"`
 Expected: `0.1.0`
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add pyproject.toml quill/ tests/ && git commit -m "feat: scaffold project structure"
 ```
+
+**Commits:** `60f2115` (scaffold), `673d9ee` (gitignore worktrees)
 
 ---
 
@@ -139,7 +141,7 @@ git add pyproject.toml quill/ tests/ && git commit -m "feat: scaffold project st
 - Create: `quill/utils.py`
 - Test: `tests/test_utils.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 # tests/test_utils.py
@@ -190,12 +192,12 @@ def test_find_note_multiple_matches(tmp_notes_dir):
     assert len(result) == 2
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_utils.py -v`
 Expected: FAIL with "ModuleNotFoundError: No module named 'quill.utils'"
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 ```python
 # quill/utils.py
@@ -259,16 +261,18 @@ def open_editor(filepath: Path) -> None:
     subprocess.call([editor, str(filepath)])
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_utils.py -v`
 Expected: All tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add quill/utils.py tests/test_utils.py && git commit -m "feat: add utils module (slugify, find_note, open_editor)"
 ```
+
+**Commits:** `cceec76` (impl), `e89ce92` (code review fix — extracted `_note_slug`, removed hardcoded Unicode)
 
 ---
 
@@ -278,7 +282,7 @@ git add quill/utils.py tests/test_utils.py && git commit -m "feat: add utils mod
 - Create: `quill/config.py`
 - Test: `tests/test_config.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 # tests/test_config.py
@@ -306,12 +310,12 @@ def test_load_config_after_init(tmp_notes_dir):
     assert config.notes_dir == tmp_notes_dir.expanduser().resolve()
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_config.py -v`
 Expected: FAIL
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 ```python
 # quill/config.py
@@ -361,16 +365,18 @@ def init_config(notes_dir: Path) -> Path:
     return config_path
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_config.py -v`
 Expected: All tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add quill/config.py tests/test_config.py && git commit -m "feat: add config module (TOML config management)"
 ```
+
+**Commits:** `4fca69e` (impl), `534a627` (code review fix — TOML error handling, as_posix for Windows)
 
 ---
 
@@ -380,7 +386,7 @@ git add quill/config.py tests/test_config.py && git commit -m "feat: add config 
 - Create: `quill/core.py`
 - Test: `tests/test_core.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 # tests/test_core.py
@@ -484,12 +490,12 @@ def test_get_all_tags(tmp_notes_dir):
     assert tags["go"] == 1
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_core.py -v`
 Expected: FAIL
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 ```python
 # quill/core.py
@@ -623,16 +629,18 @@ def get_all_tags(notes_dir: Path) -> dict[str, int]:
     return tag_count
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_core.py -v`
 Expected: All tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add quill/core.py tests/test_core.py && git commit -m "feat: add core module (Note CRUD, tags, front matter parsing)"
 ```
+
+**Commits:** `4206ac7` (impl), `3b205dd` (code review fix — 6 edge case tests)
 
 ---
 
@@ -642,7 +650,7 @@ git add quill/core.py tests/test_core.py && git commit -m "feat: add core module
 - Create: `quill/render.py`
 - Test: `tests/test_render.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 # tests/test_render.py
@@ -682,12 +690,12 @@ def test_render_html_empty():
     assert result is not None
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_render.py -v`
 Expected: FAIL
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 ```python
 # quill/render.py
@@ -738,16 +746,18 @@ th {{ background: #f5f5f5; }}
     return f"<div>{body}</div>"
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_render.py -v`
 Expected: All tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add quill/render.py tests/test_render.py && git commit -m "feat: add render module (terminal Markdown + HTML export)"
 ```
+
+**Commits:** `398213a` (impl), `706b2e3` (code review fix — empty input test)
 
 ---
 
@@ -757,7 +767,7 @@ git add quill/render.py tests/test_render.py && git commit -m "feat: add render 
 - Create: `quill/git.py`
 - Test: `tests/test_git.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 # tests/test_git.py
@@ -801,12 +811,12 @@ def test_git_log(tmp_notes_dir):
     assert "first commit" in log
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_git.py -v`
 Expected: FAIL
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 ```python
 # quill/git.py
@@ -863,16 +873,18 @@ def has_uncommitted_changes(notes_dir: Path) -> bool:
     return len(result.stdout.strip()) > 0
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_git.py -v`
 Expected: All tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add quill/git.py tests/test_git.py && git commit -m "feat: add git module (init, commit, log, status check)"
 ```
+
+**Commits:** `6fc0f86`
 
 ---
 
@@ -882,7 +894,7 @@ git add quill/git.py tests/test_git.py && git commit -m "feat: add git module (i
 - Create: `quill/cli.py`
 - Test: `tests/test_cli.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 # tests/test_cli.py
@@ -982,12 +994,12 @@ def test_show_raw_flag(runner, tmp_notes_dir):
     assert result.exit_code == 0
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_cli.py -v`
 Expected: FAIL
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 ```python
 # quill/cli.py
@@ -1216,22 +1228,24 @@ if __name__ == "__main__":
     cli()
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_cli.py -v`
 Expected: All tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add quill/cli.py tests/test_cli.py && git commit -m "feat: add CLI module (all click commands)"
 ```
 
+**Commits:** `78e7b9d`
+
 ---
 
 ### Task 8: Full integration smoke test
 
-- [ ] **Step 1: Create a smoke test**
+- [x] **Step 1: Create a smoke test**
 
 ```python
 # tests/test_integration.py
@@ -1295,16 +1309,18 @@ def test_git_workflow(runner, tmp_notes_dir):
     assert r.exit_code == 0
 ```
 
-- [ ] **Step 2: Run the integration tests**
+- [x] **Step 2: Run the integration tests**
 
 Run: `pytest tests/ -v`
 Expected: All tests PASS
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add tests/test_integration.py && git commit -m "test: add integration smoke tests"
 ```
+
+**Commits:** `3d4b40a`
 
 ---
 
@@ -1313,7 +1329,7 @@ git add tests/test_integration.py && git commit -m "test: add integration smoke 
 **Files:**
 - Create: `Dockerfile`
 
-- [ ] **Step 1: Create Dockerfile**
+- [x] **Step 1: Create Dockerfile**
 
 ```dockerfile
 FROM python:3.11-slim
@@ -1329,21 +1345,23 @@ ENTRYPOINT ["quill"]
 CMD ["--help"]
 ```
 
-- [ ] **Step 2: Verify Docker build**
+- [x] **Step 2: Verify Docker build**
 
 Run: `docker build -t quill .`
 Expected: Build succeeds
 
-- [ ] **Step 3: Verify Docker run**
+- [x] **Step 3: Verify Docker run**
 
 Run: `docker run --rm quill version`
 Expected: `quill version 0.1.0`
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add Dockerfile && git commit -m "feat: add Dockerfile for containerized usage"
 ```
+
+**Commits:** `254d055`
 
 ---
 
@@ -1352,7 +1370,7 @@ git add Dockerfile && git commit -m "feat: add Dockerfile for containerized usag
 **Files:**
 - Create: `.github/workflows/ci.yml`
 
-- [ ] **Step 1: Create CI workflow**
+- [x] **Step 1: Create CI workflow**
 
 ```yaml
 # .github/workflows/ci.yml
@@ -1397,11 +1415,13 @@ jobs:
       - run: docker build -t quill .
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/ci.yml && git commit -m "ci: add GitHub Actions (test, lint, docker build)"
 ```
+
+**Commits:** `d632a8f`
 
 ---
 
@@ -1411,7 +1431,7 @@ git add .github/workflows/ci.yml && git commit -m "ci: add GitHub Actions (test,
 - Create: `README.md`
 - Create: `AGENT_LOG.md`
 
-- [ ] **Step 1: Write README.md**
+- [x] **Step 1: Write README.md**
 
 ```markdown
 # quill
@@ -1465,21 +1485,26 @@ ruff check quill/
 Python 3.11+, click, rich, mistune
 ```
 
-- [ ] **Step 2: Write AGENT_LOG.md (initial entries)**
+- [x] **Step 2: Write AGENT_LOG.md (initial entries)**
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add README.md AGENT_LOG.md && git commit -m "docs: add README and AGENT_LOG.md"
 ```
 
+**Commits:** `7019899`
+
 ---
 
 ### Task 12: PLAN.md — this document (finalize and save at root)
 
-- [ ] **Step 1: Copy this plan to PLAN.md**
+- [x] **Step 1: Copy this plan to PLAN.md**
 
 ```bash
 cp docs/superpowers/plans/2026-05-28-quill-implementation.md PLAN.md
-git add PLAN.md && git commit -m "docs: add PLAN.md — implementation plan"
+git add PLAN.md && git commit -m "docs: add PLAN.md — implementation plan with 12 tasks"
+```
+
+**Commits:** `944d516`
 ```
