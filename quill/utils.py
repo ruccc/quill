@@ -30,10 +30,10 @@ def find_note(notes_dir: Path, name: str) -> Optional[Union[Path, list[Path]]]:
     for f in md_files:
         stem = f.stem
         note_slug = _note_slug(stem)
-        if note_slug == name or stem == name:
+        if note_slug.lower() == name.lower() or stem.lower() == name.lower():
             exact = f
             break
-        if note_slug.startswith(name) or stem.startswith(name):
+        if note_slug.lower().startswith(name.lower()) or stem.lower().startswith(name.lower()):
             matches.append(f)
     if exact:
         return exact
