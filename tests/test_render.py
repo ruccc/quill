@@ -36,6 +36,11 @@ def test_render_html_with_code():
     assert "code" in result.lower() or "pre" in result.lower()
 
 
+def test_render_terminal_empty():
+    result = render_terminal("")
+    assert result is not None
+
+
 def test_render_html_empty():
     result = render_html("")
     assert result is not None
