@@ -96,3 +96,43 @@ def test_get_all_tags(tmp_notes_dir):
     assert tags["python"] == 2
     assert tags["cli"] == 1
     assert tags["go"] == 1
+
+
+def test_get_all_tags_empty_dir(tmp_notes_dir):
+    tags = get_all_tags(tmp_notes_dir)
+    assert tags == {}
+
+
+def test_parse_note_direct(tmp_notes_dir):
+    path = create_note(tmp_notes_dir, "Direct Parse", tags=["test"])
+    note = parse_note(path)
+    assert note is not None
+    assert note.title == "Direct Parse"
+    assert "test" in note.tags
+
+
+def test_parse_note_missing_file(tmp_notes_dir):
+    path = tmp_notes_dir / "nonexistent.md"
+    note = parse_note(path)
+    assert note is None
+
+
+def test_parse_note_empty_tags(tmp_notes_dir):
+    path = tmp_notes_dir / "2026-05-28-empty-tags.md"
+    path.write_text("---\ntitle: Empty Tags\ndate: 2026-05-28\ntags: []\n---\n\nBody")
+    note = parse_note(path)
+    assert note is not None
+    assert note.tags == []
+
+
+def test_create_note_duplicate_filename(tmp_notes_dir):
+    path1 = create_note(tmp_notes_dir, "Duplicate")
+    path2 = create_note(tmp_notes_dir, "Duplicate")
+    assert path1 != path2
+    assert path1.exists()
+    assert path2.exists()
+
+
+def test_delete_note_not_found(tmp_notes_dir):
+    result = delete_note(tmp_notes_dir, "nonexistent")
+    assert result is False
